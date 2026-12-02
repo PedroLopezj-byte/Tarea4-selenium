@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}<h2>Acceso del coordinador</h2>
+{% if error %}<div class="err" id="error-login">{{ error }}</div>{% endif %}
+<form method="post"><label>Usuario<br><input id="usuario" name="usuario"></label><br>
+<label>Clave<br><input id="clave" name="clave" type="password"></label><br>
+<button id="btn-login" type="submit">Ingresar</button></form>{% endblock %}

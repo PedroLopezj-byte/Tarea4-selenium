@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}<h2>Cancelar reserva #{{ r.id }}</h2>
+<p id="resumen">{{ r.solicitante }} - {{ r.lab }} - {{ r.fecha.isoformat() }} {{ r.hora|hhmm }}</p>
+{% if error %}<div class="err" id="error-motivo">{{ error }}</div>{% endif %}
+<form method="post"><label>Motivo de la cancelación<br><textarea id="motivo" name="motivo" rows="3" cols="50">{{ motivo }}</textarea></label><br>
+<button id="btn-confirmar" type="submit">Confirmar cancelación</button> <a id="btn-volver" href="/reservas">Volver</a></form>{% endblock %}
