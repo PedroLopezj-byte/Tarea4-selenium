@@ -1,6 +1,7 @@
 """Page Object Model de la aplicación de reservas."""
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import Select
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import Select, WebDriverWait
 
 
 class BasePage:
@@ -16,6 +17,13 @@ class BasePage:
     def texto(self, id_):
         return self.el(id_).text
 
+    def clic_y_esperar(self, elemento):
+        """Hace clic y espera a que cargue la página nueva.
+        Sin esta espera, el siguiente paso de la prueba puede cancelar el envío del formulario."""
+        antigua = self.d.find_element(By.TAG_NAME, "html")
+        elemento.click()
+        WebDriverWait(self.d, 10).until(EC.staleness_of(antigua))
+
     def escribir(self, id_, txt):
         e = self.el(id_)
         e.clear()
@@ -30,7 +38,7 @@ class LoginPage(BasePage):
     def iniciar_sesion(self, usuario, clave):
         self.escribir("usuario", usuario)
         self.escribir("clave", clave)
-        self.el("btn-login").click()
+        self.clic_y_esperar(self.el("btn-login"))
         return self
 
 
@@ -47,11 +55,11 @@ class AgendaPage(BasePage):
         chk = self.el("filtro-proyector")
         if chk.is_selected() != solo_proyector:
             chk.click()
-        self.el("btn-filtrar").click()
+        self.clic_y_esperar(self.el("btn-filtrar"))
         return self
 
     def limpiar(self):
-        self.el("btn-limpiar").click()
+        self.clic_y_esperar(self.el("btn-limpiar"))
         return self
 
     def historial(self):
@@ -82,7 +90,7 @@ class ReservaForm(BasePage):
         return self
 
     def guardar(self):
-        self.el("btn-guardar").click()
+        self.clic_y_esperar(self.el("btn-guardar"))
         return self
 
     def errores(self):
@@ -96,5 +104,5 @@ class CancelarPage(BasePage):
 
     def confirmar(self, motivo):
         self.escribir("motivo", motivo)
-        self.el("btn-confirmar").click()
+        self.clic_y_esperar(self.el("btn-confirmar"))
         return self

@@ -6,7 +6,7 @@ def test_hu01_acceso_camino_feliz(driver, base_url):
     p = LoginPage(driver, base_url).abrir().iniciar_sesion("coordinador", "Lab#2026")
     assert driver.current_url.endswith("/reservas")
     assert p.texto("usuario-activo") == "coordinador"
-    p.el("btn-logout").click()
+    p.clic_y_esperar(p.el("btn-logout"))
     assert "/login" in driver.current_url
 
 
