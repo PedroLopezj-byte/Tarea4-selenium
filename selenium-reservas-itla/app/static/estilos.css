@@ -1,0 +1,139 @@
+/* Reservas de Laboratorios - estilos
+   Identidad: cuatro colores, uno por laboratorio, sobre papel cuadriculado. */
+:root{
+  --ink:#10243A; --ink-2:#4A5D72; --paper:#EDF1F5; --surface:#FFFFFF; --line:#D3DBE3;
+  --focus:#1B6EF3; --danger:#B42318; --ok-bg:#E5F5EC; --ok-fg:#14633E; --err-bg:#FDECEA; --err-fg:#8F1D14;
+  --redes:#2563EB; --electronica:#D97706; --software:#7C3AED; --robotica:#0F9D6B;
+  --grid:rgba(16,36,58,.055);
+  --display:"Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --texto:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.5 var(--texto);color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;min-height:100vh}
+a{color:var(--focus)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+
+/* Barra superior */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:var(--ink);color:#fff;padding:14px 28px}
+.marca{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;
+  font:700 1.2rem/1 var(--display);letter-spacing:-.01em}
+.marca-logo{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:26px;height:26px}
+.marca-logo i{border-radius:3px;display:block}
+.marca-logo i:nth-child(1){background:var(--redes)}
+.marca-logo i:nth-child(2){background:var(--electronica)}
+.marca-logo i:nth-child(3){background:var(--software)}
+.marca-logo i:nth-child(4){background:var(--robotica)}
+.sesion{display:flex;align-items:center;gap:16px;font-size:.92rem;color:#C9D6E4}
+.sesion b{color:#fff;font-weight:600}
+.sesion a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:8px}
+.sesion a:hover{background:rgba(255,255,255,.12)}
+
+.pagina{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h2{font:700 1.7rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 4px}
+h3{font:700 1.15rem/1.3 var(--display);margin:0 0 12px}
+.sub{color:var(--ink-2);margin:0 0 20px}
+
+/* Avisos */
+.aviso{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:10px;margin:0 0 20px;font-weight:500}
+.aviso.ok{background:var(--ok-bg);color:var(--ok-fg);border:1px solid #B7E2C9}
+.aviso.ok::before{content:"✓";font-weight:700}
+.aviso.error{background:var(--err-bg);color:var(--err-fg);border:1px solid #F5C2BD;flex-direction:column;gap:4px}
+
+/* Tarjetas y botones */
+.tarjeta{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.btn,button{font:600 .95rem var(--texto);cursor:pointer;border-radius:10px;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;padding:10px 18px;text-decoration:none;display:inline-block;transition:background .15s}
+.btn:hover,button:hover{background:#1C3A5A}
+.btn-claro{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-claro:hover{background:#F3F6F9}
+.acciones{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.encabezado{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+
+/* Campos */
+label{font-weight:600;font-size:.92rem}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo small,.pista{color:var(--ink-2);font-weight:400;font-size:.82rem}
+input[type=text],input[type=password],input[type=date],select,textarea{
+  width:100%;font:400 1rem var(--texto);color:var(--ink);background:#fff;
+  border:1px solid #AEBBC9;border-radius:10px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--focus)}
+textarea{resize:vertical}
+input[type=checkbox],input[type=radio]{accent-color:var(--ink);width:18px;height:18px;margin:0}
+.check{display:flex;align-items:center;gap:10px;font-weight:500}
+
+/* Login */
+.login{display:grid;grid-template-columns:1.1fr 1fr;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:var(--surface);box-shadow:0 18px 40px -24px rgba(16,36,58,.45);margin-top:24px}
+.login-info{background:var(--ink);color:#fff;padding:40px 36px;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:28px 28px}
+.login-info h2{color:#fff;font-size:1.9rem}
+.login-info p{color:#C9D6E4;margin:8px 0 24px}
+.lista-labs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista-labs li{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:.92rem;color:#E3EBF4}
+.login-form{padding:40px 36px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.login-form form{display:flex;flex-direction:column;gap:16px}
+
+/* Etiquetas de laboratorio */
+.chip{--c:var(--ink);display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:999px;font-weight:600;font-size:.85rem;
+  background:color-mix(in srgb,var(--c) 13%,white);color:color-mix(in srgb,var(--c) 78%,black)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip-redes{--c:var(--redes)} .chip-electronica{--c:var(--electronica)}
+.chip-software{--c:var(--software)} .chip-robotica{--c:var(--robotica)}
+.login-info .chip{background:rgba(255,255,255,.14);color:#fff}
+
+/* Filtros */
+.filtros{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-bottom:20px}
+.filtros .campo{min-width:200px}
+.filtros .check{padding-bottom:10px}
+
+/* Tabla de agenda */
+.tabla-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{text-align:left;font-weight:600;font-size:.84rem;color:var(--ink-2);background:#F6F8FA;padding:12px 14px;border-bottom:1px solid var(--line)}
+td{padding:14px;border-bottom:1px solid #E7ECF1;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#F9FBFD}
+td.solicitante{font-weight:600}
+td.horario{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.fecha,td.personas{font-variant-numeric:tabular-nums}
+td.proyector.si{color:var(--ok-fg);font-weight:600}
+td.proyector.no{color:#8A98A8}
+td.vacio{text-align:center;color:var(--ink-2);padding:36px 14px}
+.acc{display:flex;gap:14px;white-space:nowrap}
+.acc a{font-weight:600;text-decoration:none}
+.acc a.peligro{color:var(--danger)}
+.acc a:hover{text-decoration:underline}
+.conteo{color:var(--ink-2);margin:0}
+
+/* Historial */
+.historial{margin-top:32px}
+.historial ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.historial li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--danger);border-radius:10px;padding:10px 14px}
+.historial li.vacio{border-left-color:var(--line);color:var(--ink-2)}
+
+/* Formulario de reserva */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.form-grid .completo{grid-column:1/-1}
+fieldset.seg{border:0;padding:0;margin:0;min-width:0}
+fieldset.seg legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
+.seg-opciones{display:flex;gap:8px;flex-wrap:wrap}
+.seg-opciones label{display:inline-flex;align-items:center;gap:8px;border:1px solid #AEBBC9;border-radius:999px;
+  padding:8px 16px;background:#fff;cursor:pointer;font-weight:600}
+.seg-opciones label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg-opciones label:has(input:checked) input{accent-color:#fff}
+.resumen{background:#F6F8FA;border:1px dashed #AEBBC9;border-radius:10px;padding:12px 14px;margin:0 0 16px;font-weight:600}
+.contador{text-align:right;color:var(--ink-2);font-size:.82rem}
+
+@media (max-width:760px){
+  .login{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .topbar{padding:12px 16px}
+  .login-info,.login-form{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

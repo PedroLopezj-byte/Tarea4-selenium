@@ -1,7 +1,6 @@
 # Historias de Usuario - Sistema de Reservas de Laboratorios
 
 
-
 ## HU-01 Acceso del coordinador
 **Como coordinador de laboratorios quiero iniciar sesión para gestionar las reservas de forma segura.**
 
@@ -14,7 +13,6 @@
 - Campos vacíos muestran 'Ingrese usuario y clave'.
 - Usuario o clave de más de 20 caracteres son rechazados; 20 caracteres es el máximo permitido.
 - Sin sesión, ninguna ruta de reservas es accesible (redirige al acceso).
-
 
 
 ## HU-02 Registrar reserva de laboratorio
@@ -31,7 +29,6 @@
 - Personas fuera de 1 a capacidad del laboratorio; solicitante fuera de 3 a 40 caracteres.
 
 
-
 ## HU-03 Consultar y filtrar la agenda
 **Como coordinador quiero ver la agenda y filtrarla por laboratorio y proyector para ubicar reservas rápidamente.**
 
@@ -42,7 +39,6 @@
 **Criterios de rechazo**
 - Un filtro sin coincidencias muestra 'No hay reservas para mostrar'.
 - Filtrar por un laboratorio con reservas pero sin proyector no devuelve resultados.
-
 
 
 ## HU-04 Modificar una reserva
@@ -57,7 +53,6 @@
 - Cambiar a un laboratorio cuya capacidad es menor que el número de personas se rechaza (13 > 12); 12 es aceptado.
 
 
-
 ## HU-05 Cancelar una reserva con motivo
 **Como coordinador quiero cancelar una reserva indicando el motivo para liberar el laboratorio y dejar registro.**
 
@@ -68,5 +63,4 @@
 **Criterios de rechazo**
 - Sin motivo la cancelación se rechaza y la reserva permanece.
 - Motivo de menos de 5 o más de 100 caracteres se rechaza; 5 y 100 son aceptados.
-
 

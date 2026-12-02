@@ -1,9 +1,14 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reservas de Laboratorios</title>
-<style>body{font-family:Arial,sans-serif;max-width:900px;margin:28px auto;padding:0 16px}
-table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px}th{background:#e8eef8}
-.msg{background:#e6ffed;padding:8px;margin:8px 0}.err{background:#ffe6e6;padding:8px;margin:8px 0}
-input,select,textarea{padding:5px;margin:3px 0}button,.btn{padding:6px 12px;cursor:pointer}fieldset{margin:6px 0}</style></head><body>
-<h1>Reservas de Laboratorios</h1>
-{% if session.user %}<p>Usuario: <b id="usuario-activo">{{ session.user }}</b> | <a id="btn-logout" href="/logout">Cerrar sesión</a></p>{% endif %}
-{% for m in get_flashed_messages() %}<div class="msg" id="mensaje">{{ m }}</div>{% endfor %}
-{% block c %}{% endblock %}</body></html>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservas de Laboratorios</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head><body>
+<header class="topbar">
+  <a class="marca" href="/"><span class="marca-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Reservas de Laboratorios</span></a>
+  {% if session.user %}<div class="sesion"><span>Sesión de <b id="usuario-activo">{{ session.user }}</b></span><a id="btn-logout" href="/logout">Cerrar sesión</a></div>{% endif %}
+</header>
+<main class="pagina">
+{% for m in get_flashed_messages() %}<div class="aviso ok" id="mensaje" role="status">{{ m }}</div>{% endfor %}
+{% block c %}{% endblock %}
+</main></body></html>

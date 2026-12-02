@@ -1,5 +1,20 @@
-{% extends "base.html" %}{% block c %}<h2>Acceso del coordinador</h2>
-{% if error %}<div class="err" id="error-login">{{ error }}</div>{% endif %}
-<form method="post"><label>Usuario<br><input id="usuario" name="usuario"></label><br>
-<label>Clave<br><input id="clave" name="clave" type="password"></label><br>
-<button id="btn-login" type="submit">Ingresar</button></form>{% endblock %}
+{% extends "base.html" %}{% block c %}
+<section class="login">
+  <div class="login-info">
+    <h2>Reserva tu laboratorio sin choques de horario</h2>
+    <p>Cuatro laboratorios, una sola agenda.</p>
+    <ul class="lista-labs">
+      {% for n, cap in LABS.items() %}<li><span class="chip chip-{{ n|slug }}">{{ n }}</span><span>Capacidad: {{ cap }} personas</span></li>{% endfor %}
+    </ul>
+  </div>
+  <div class="login-form">
+    <div><h2>Acceso del coordinador</h2><p class="sub">Ingresa para gestionar las reservas.</p></div>
+    {% if error %}<div class="aviso error" id="error-login" role="alert">{{ error }}</div>{% endif %}
+    <form method="post">
+      <div class="campo"><label for="usuario">Usuario</label><input type="text" id="usuario" name="usuario" autocomplete="username"></div>
+      <div class="campo"><label for="clave">Clave</label><input id="clave" name="clave" type="password" autocomplete="current-password"></div>
+      <button id="btn-login" type="submit">Ingresar</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

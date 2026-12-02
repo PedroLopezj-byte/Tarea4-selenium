@@ -1,15 +1,29 @@
-{% extends "base.html" %}{% block c %}<h2>Agenda de reservas</h2>
-<form method="get" id="form-filtros"><label>Laboratorio
-<select id="filtro-lab" name="lab"><option value="">Todos</option>
-{% for n in labs %}<option value="{{ n }}" {{ 'selected' if n==lab }}>{{ n }}</option>{% endfor %}</select></label>
-<label><input type="checkbox" id="filtro-proyector" name="proyector" {{ 'checked' if solo_proy }}> Solo con proyector</label>
-<button id="btn-filtrar" type="submit">Filtrar</button> <a id="btn-limpiar" href="/reservas">Limpiar</a></form>
-<p><a class="btn" id="btn-nueva" href="/reservas/nueva">+ Nueva reserva</a></p>
+{% extends "base.html" %}{% block c %}
+<div class="encabezado">
+  <div><h2>Agenda de reservas</h2><p class="conteo">{{ reservas|length }} en la lista, ordenadas por fecha y hora</p></div>
+  <a class="btn" id="btn-nueva" href="/reservas/nueva">Nueva reserva</a>
+</div>
+
+<form method="get" id="form-filtros" class="tarjeta filtros">
+  <div class="campo"><label for="filtro-lab">Laboratorio</label>
+    <select id="filtro-lab" name="lab"><option value="">Todos</option>
+    {% for n in labs %}<option value="{{ n }}" {{ 'selected' if n==lab }}>{{ n }}</option>{% endfor %}</select></div>
+  <label class="check"><input type="checkbox" id="filtro-proyector" name="proyector" {{ 'checked' if solo_proy }}> Solo con proyector</label>
+  <button id="btn-filtrar" type="submit">Filtrar</button>
+  <a id="btn-limpiar" class="btn btn-claro" href="/reservas">Limpiar</a>
+</form>
+
+<div class="tabla-wrap">
 <table id="tabla-reservas"><thead><tr><th>ID</th><th>Solicitante</th><th>Laboratorio</th><th>Fecha</th><th>Horario</th><th>Personas</th><th>Proyector</th><th>Acciones</th></tr></thead><tbody>
-{% for r in reservas %}<tr id="fila-{{ r.id }}"><td>{{ r.id }}</td><td class="solicitante">{{ r.solicitante }}</td><td class="lab">{{ r.lab }}</td>
+{% for r in reservas %}<tr id="fila-{{ r.id }}"><td>{{ r.id }}</td><td class="solicitante">{{ r.solicitante }}</td>
+<td class="lab"><span class="chip chip-{{ r.lab|slug }}">{{ r.lab }}</span></td>
 <td class="fecha">{{ r.fecha.isoformat() }}</td><td class="horario">{{ r.hora|hhmm }} - {{ (r.hora+r.duracion)|hhmm }}</td>
-<td class="personas">{{ r.personas }}</td><td class="proyector">{{ 'Sí' if r.proyector else 'No' }}</td>
-<td><a id="editar-{{ r.id }}" href="/reservas/{{ r.id }}/editar">Modificar</a> | <a id="cancelar-{{ r.id }}" href="/reservas/{{ r.id }}/cancelar">Cancelar</a></td></tr>
-{% else %}<tr id="sin-resultados"><td colspan="8">No hay reservas para mostrar.</td></tr>{% endfor %}</tbody></table>
-<h3>Historial de cancelaciones</h3><ul id="historial">
-{% for c in cancelaciones %}<li class="cancelacion">#{{ c.id }} {{ c.solicitante }} ({{ c.lab }}): {{ c.motivo }}</li>{% else %}<li id="sin-historial">Sin cancelaciones.</li>{% endfor %}</ul>{% endblock %}
+<td class="personas">{{ r.personas }}</td><td class="proyector {{ 'si' if r.proyector else 'no' }}">{{ 'Sí' if r.proyector else 'No' }}</td>
+<td><div class="acc"><a id="editar-{{ r.id }}" href="/reservas/{{ r.id }}/editar">Modificar</a><a class="peligro" id="cancelar-{{ r.id }}" href="/reservas/{{ r.id }}/cancelar">Cancelar</a></div></td></tr>
+{% else %}<tr id="sin-resultados"><td class="vacio" colspan="8">No hay reservas para mostrar.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+
+<section class="historial"><h3>Historial de cancelaciones</h3><ul id="historial">
+{% for c in cancelaciones %}<li class="cancelacion">#{{ c.id }} {{ c.solicitante }} ({{ c.lab }}): {{ c.motivo }}</li>{% else %}<li class="vacio" id="sin-historial">Sin cancelaciones.</li>{% endfor %}</ul></section>
+{% endblock %}

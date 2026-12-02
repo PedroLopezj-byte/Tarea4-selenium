@@ -100,6 +100,18 @@ def requiere_login(fn):
     return w
 
 
+@app.template_filter("slug")
+def slug(nombre):
+    import unicodedata
+    n = unicodedata.normalize("NFD", nombre)
+    return "".join(c for c in n if unicodedata.category(c) != "Mn").lower()
+
+
+@app.context_processor
+def inyectar():
+    return {"LABS": LABS}
+
+
 @app.template_filter("hhmm")
 def hhmm(h):
     return f"{int(h):02d}:00"

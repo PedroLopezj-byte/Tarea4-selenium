@@ -1,5 +1,16 @@
-{% extends "base.html" %}{% block c %}<h2>Cancelar reserva #{{ r.id }}</h2>
-<p id="resumen">{{ r.solicitante }} - {{ r.lab }} - {{ r.fecha.isoformat() }} {{ r.hora|hhmm }}</p>
-{% if error %}<div class="err" id="error-motivo">{{ error }}</div>{% endif %}
-<form method="post"><label>Motivo de la cancelación<br><textarea id="motivo" name="motivo" rows="3" cols="50">{{ motivo }}</textarea></label><br>
-<button id="btn-confirmar" type="submit">Confirmar cancelación</button> <a id="btn-volver" href="/reservas">Volver</a></form>{% endblock %}
+{% extends "base.html" %}{% block c %}
+<div class="encabezado"><div><h2>Cancelar reserva #{{ r.id }}</h2><p class="sub">La reserva se elimina de la agenda y el motivo queda en el historial.</p></div></div>
+<form method="post" class="tarjeta">
+  <p class="resumen" id="resumen">{{ r.solicitante }} - {{ r.lab }} - {{ r.fecha.isoformat() }} {{ r.hora|hhmm }}</p>
+  {% if error %}<div class="aviso error" id="error-motivo" role="alert">{{ error }}</div>{% endif %}
+  <div class="campo"><label for="motivo">Motivo de la cancelación</label>
+    <textarea id="motivo" name="motivo" rows="4">{{ motivo }}</textarea>
+    <div class="contador"><span id="contador">0</span> / 100 caracteres</div></div>
+  <div class="acciones"><button id="btn-confirmar" type="submit">Confirmar cancelación</button><a id="btn-volver" class="btn btn-claro" href="/reservas">Volver a la agenda</a></div>
+</form>
+<script>
+  var m=document.getElementById('motivo'),c=document.getElementById('contador');
+  function act(){c.textContent=m.value.length}
+  m.addEventListener('input',act);act();
+</script>
+{% endblock %}
